@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — a replayable duel arena for autonomous bots</title>
+<meta name="description" content="Sealed-bid delivery duels between autonomous bots: live arena, move-by-move replay, round-robin leaderboard, version comparison and a developer page. Deterministic from the seed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Replayable sealed-bid duels for autonomous bots</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Screens">
+    <button data-screen="arena" class="tab active">Arena</button>
+    <button data-screen="replay" class="tab">Replay</button>
+    <button data-screen="leaderboard" class="tab">Leaderboard</button>
+    <button data-screen="compare" class="tab">Version comparison</button>
+    <button data-screen="developer" class="tab">Developer</button>
+  </nav>
+  <div class="rules-chip" title="30 orders, played twice with seats swapped. Lowest valid bid wins; seat A wins ties.">
+    30 orders &times; 2 legs &middot; seats swap &middot; seat A wins ties
+  </div>
+</header>
+
+<main id="app">
+  <section id="screen-arena" class="screen"></section>
+  <section id="screen-replay" class="screen hidden"></section>
+  <section id="screen-leaderboard" class="screen hidden"></section>
+  <section id="screen-compare" class="screen hidden"></section>
+  <section id="screen-developer" class="screen hidden"></section>
+</main>
+
+<footer class="foot">
+  <span>BotArena &middot; first discipline: sealed-bid delivery orders</span>
+  <span>Cost 3 / unit &middot; 24 capacity per leg &middot; winner earns bid &minus; cost</span>
+  <span>Keys: <kbd>Space</kbd> play/pause &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> step &middot; <kbd>Home</kbd>/<kbd>End</kbd> jump</span>
+</footer>
+
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
